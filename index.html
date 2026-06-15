@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K-Electric Bill Generator</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container d-flex justify-content-center align-items-center min-vh-100">
+
+    <div class="bill-card p-4">
+
+      <h1 class="text-center mb-2">⚡ K-Electric Bill Generator</h1>
+      <p class="subtitle text-center mb-4">Generate your electricity bill instantly</p>
+
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <label class="form-label">Customer Name</label>
+          <input type="text" id="customerName" class="form-control" placeholder="Enter name">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Current Month</label>
+          <input type="text" id="month" class="form-control" readonly>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Units Consumed</label>
+          <input type="number" id="units" class="form-control" placeholder="Enter units">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Charges Per Unit</label>
+          <input type="number" id="charges" class="form-control" placeholder="Enter charges">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Late Payment Surcharge</label>
+          <input type="number" id="surcharge" class="form-control" placeholder="Enter surcharge">
+        </div>
+
+        <div class="col-12 text-center mt-4">
+          <button class="btn btn-primary px-5" onclick="generateBill()">
+            Generate Bill ⚡
+          </button>
+        </div>
+
+      </div>
+
+      <div class="result mt-5" id="result">
+
+        <h3 class="text-center mb-4">📄 Bill Summary</h3>
+
+        <div class="bill-row"><span>Customer:</span> <b id="showName"></b></div>
+        <div class="bill-row"><span>Month:</span> <b id="showMonth"></b></div>
+        <div class="bill-row"><span>Units:</span> <b id="showUnits"></b></div>
+        <div class="bill-row"><span>Charges:</span> <b id="showCharges"></b></div>
+        <div class="bill-row highlight"><span>Net Amount:</span> <b id="showNet"></b></div>
+        <div class="bill-row"><span>Surcharge:</span> <b id="showSurcharge"></b></div>
+        <div class="bill-row total"><span>Gross Amount:</span> <b id="showGross"></b></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
